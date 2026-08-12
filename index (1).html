@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Name — AI &amp; Data</title>
+<meta name="description" content="AI 융합학과 학생의 데이터 분석 · 머신러닝 포트폴리오" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0C0C0C;
+    --text:#D7E2EA;
+    --white:#FFFFFF;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:var(--bg); }
+  body{
+    font-family:'Kanit', sans-serif;
+    color:var(--text);
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  .wrap{ overflow-x:clip; }
+
+  .hero-heading{
+    background:linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+  }
+
+  /* -------- fade-in utility (mimics FadeIn component) -------- */
+  [data-fade]{
+    opacity:0;
+    transform:translate(var(--fx,0), var(--fy,30px));
+    transition:opacity .7s cubic-bezier(.25,.1,.25,1), transform .7s cubic-bezier(.25,.1,.25,1);
+    transition-delay:var(--fd,0s);
+  }
+  [data-fade].in{ opacity:1; transform:translate(0,0); }
+
+  /* -------- navbar -------- */
+  .navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:24px 24px 0;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    font-weight:500;
+    font-size:14px;
+  }
+  .navbar a{ opacity:1; transition:opacity .2s ease; }
+  .navbar a:hover{ opacity:.7; }
+  @media(min-width:768px){ .navbar{ padding:32px 40px 0; font-size:18px; } }
+  @media(min-width:1024px){ .navbar{ font-size:1.4rem; } }
+
+  /* -------- hero -------- */
+  .hero{
+    height:100svh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow-x:clip;
+  }
+  .hero-heading-wrap{ overflow:hidden; margin-top:1.5rem; }
+  .hero-heading-wrap h1{
+    font-weight:900;
+    text-transform:uppercase;
+    letter-spacing:-0.02em;
+    line-height:.9;
+    white-space:nowrap;
+    width:100%;
+    font-size:14vw;
+  }
+  @media(min-width:640px){ .hero-heading-wrap h1{ font-size:15vw; } }
+  @media(min-width:768px){ .hero-heading-wrap{ margin-top:-1.25rem; } .hero-heading-wrap h1{ font-size:16vw; } }
+  @media(min-width:1024px){ .hero-heading-wrap h1{ font-size:17.5vw; } }
+
+  .hero-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    padding-bottom:28px;
+    gap:16px;
+  }
+  @media(min-width:640px){ .hero-bottom{ padding-bottom:32px; } }
+  @media(min-width:768px){ .hero-bottom{ padding-bottom:40px; } }
+  .hero-tagline{
+    font-weight:300;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    line-height:1.3;
+    font-size:clamp(0.75rem, 1.4vw, 1.5rem);
+    max-width:160px;
+  }
+  @media(min-width:640px){ .hero-tagline{ max-width:220px; } }
+  @media(min-width:768px){ .hero-tagline{ max-width:260px; } }
+
+  .hero-portrait{
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    z-index:10;
+    width:280px;
+    will-change:transform;
+  }
+  @media(min-width:640px){
+    .hero-portrait{ width:360px; top:auto; bottom:0; transform:translate(-50%,0); }
+  }
+  @media(min-width:768px){ .hero-portrait{ width:440px; } }
+  @media(min-width:1024px){ .hero-portrait{ width:520px; } }
+  .hero-portrait svg{ width:100%; height:auto; display:block; }
+
+  /* -------- buttons -------- */
+  .btn-contact{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:999px;
+    background:linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+    box-shadow:0 4px 4px rgba(181,1,167,.25), inset 4px 4px 12px #7721B1;
+    outline:2px solid var(--white);
+    outline-offset:-3px;
+    color:var(--white);
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:13px;
+    padding:12px 32px;
+    white-space:nowrap;
+    cursor:pointer;
+    border:none;
+    font-family:inherit;
+  }
+  @media(min-width:640px){ .btn-contact{ padding:14px 40px; font-size:14px; } }
+  @media(min-width:768px){ .btn-contact{ padding:16px 48px; font-size:16px; } }
+
+  .btn-ghost{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:999px;
+    border:2px solid var(--text);
+    color:var(--text);
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:14px;
+    padding:12px 32px;
+    white-space:nowrap;
+    transition:background .2s ease;
+  }
+  .btn-ghost:hover{ background:rgba(215,226,234,.1); }
+  @media(min-width:640px){ .btn-ghost{ padding:14px 40px; font-size:16px; } }
+
+  /* -------- marquee -------- */
+  .marquee-section{ background:var(--bg); padding:96px 0 40px; overflow:hidden; }
+  @media(min-width:640px){ .marquee-section{ padding-top:128px; } }
+  @media(min-width:768px){ .marquee-section{ padding-top:160px; } }
+  .marquee-row{ display:flex; gap:12px; will-change:transform; }
+  .marquee-row + .marquee-row{ margin-top:12px; }
+  .tile{
+    flex:none;
+    height:110px;
+    padding:0 32px;
+    border-radius:16px;
+    border:1px solid rgba(215,226,234,.18);
+    background:linear-gradient(160deg, rgba(215,226,234,.06), rgba(215,226,234,0));
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-size:22px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    color:var(--text);
+  }
+  .tile svg{ width:26px; height:26px; opacity:.85; flex:none; }
+
+  /* -------- about -------- */
+  .about{
+    min-height:100svh;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:80px 20px;
+    gap:56px;
+  }
+  @media(min-width:640px){ .about{ padding-left:32px; padding-right:32px; } }
+  @media(min-width:768px){ .about{ padding-left:40px; padding-right:40px; } }
+  .about-heading{
+    font-weight:900;
+    text-transform:uppercase;
+    line-height:.9;
+    letter-spacing:-0.02em;
+    font-size:clamp(3rem, 12vw, 160px);
+  }
+  .about-textblock{ display:flex; flex-direction:column; align-items:center; gap:64px; }
+  .about-text{
+    color:var(--text);
+    font-weight:500;
+    max-width:560px;
+    line-height:1.6;
+    font-size:clamp(1rem, 2vw, 1.35rem);
+  }
+  .about-text span{ opacity:.2; transition:opacity .05s linear; }
+  .corner-icon{ position:absolute; opacity:.9; }
+  .corner-icon svg{ width:100%; height:auto; }
+  .ci-tl{ top:4%; left:2%; width:110px; }
+  .ci-bl{ bottom:8%; left:5%; width:90px; }
+  .ci-tr{ top:4%; right:2%; width:110px; }
+  .ci-br{ bottom:8%; right:5%; width:120px; }
+  @media(min-width:768px){
+    .ci-tl{ width:150px; left:4%; } .ci-bl{ width:130px; left:9%; }
+    .ci-tr{ width:150px; right:4%; } .ci-br{ width:160px; right:9%; }
+  }
+
+  /* -------- services -------- */
+  .services{
+    background:var(--white);
+    color:var(--bg);
+    border-radius:44px 44px 0 0;
+    padding:80px 20px;
+  }
+  @media(min-width:640px){ .services{ padding:96px 32px; border-radius:52px 52px 0 0; } }
+  @media(min-width:768px){ .services{ padding:128px 40px; border-radius:60px 60px 0 0; } }
+  .services-heading{
+    font-weight:900;
+    text-transform:uppercase;
+    text-align:center;
+    line-height:.9;
+    font-size:clamp(3rem, 12vw, 160px);
+    margin-bottom:64px;
+  }
+  @media(min-width:768px){ .services-heading{ margin-bottom:112px; } }
+  .services-list{ max-width:1024px; margin:0 auto; }
+  .service-item{
+    display:flex;
+    align-items:center;
+    gap:24px;
+    padding:32px 0;
+    border-bottom:1px solid rgba(12,12,12,.15);
+  }
+  .service-item:first-child{ border-top:1px solid rgba(12,12,12,.15); }
+  @media(min-width:768px){ .service-item{ padding:48px 0; gap:40px; } }
+  .service-num{
+    font-weight:900;
+    flex:none;
+    font-size:clamp(3rem, 10vw, 140px);
+    line-height:1;
+  }
+  .service-name{ font-weight:500; text-transform:uppercase; font-size:clamp(1rem, 2.2vw, 2.1rem); margin-bottom:8px; }
+  .service-desc{ font-weight:300; line-height:1.6; max-width:640px; opacity:.6; font-size:clamp(.85rem, 1.6vw, 1.25rem); }
+
+  /* -------- projects -------- */
+  .projects{
+    background:var(--bg);
+    border-radius:44px 44px 0 0;
+    margin-top:-40px;
+    position:relative;
+    z-index:10;
+    padding:80px 0 40px;
+  }
+  @media(min-width:640px){ .projects{ border-radius:52px 52px 0 0; margin-top:-48px; } }
+  @media(min-width:768px){ .projects{ border-radius:60px 60px 0 0; margin-top:-56px; } }
+  .projects-heading{
+    font-weight:900; text-transform:uppercase; text-align:center; line-height:.9;
+    letter-spacing:-0.02em;
+    font-size:clamp(3rem, 12vw, 160px);
+    margin-bottom:40px;
+  }
+  .stack{ max-width:1180px; margin:0 auto; padding:0 16px; }
+  @media(min-width:768px){ .stack{ padding:0 24px; } }
+  .card-outer{ height:85vh; position:sticky; top:96px; }
+  @media(min-width:768px){ .card-outer{ top:128px; } }
+  .card{
+    height:100%;
+    border-radius:36px;
+    border:2px solid var(--text);
+    background:var(--bg);
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transform-origin:top center;
+    will-change:transform;
+  }
+  @media(min-width:640px){ .card{ padding:24px; border-radius:44px; } }
+  @media(min-width:768px){ .card{ padding:32px; border-radius:56px; } }
+  .card-top{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .card-num{ font-weight:900; font-size:clamp(2.2rem, 6vw, 90px); line-height:1; }
+  .card-meta{ flex:1; min-width:150px; }
+  .card-cat{ text-transform:uppercase; letter-spacing:.1em; font-size:13px; opacity:.6; margin-bottom:4px; }
+  .card-name{ font-weight:600; text-transform:uppercase; font-size:clamp(1.1rem, 3vw, 2rem); }
+  .card-bottom{ display:flex; gap:12px; flex:1; min-height:0; }
+  .card-col1{ width:40%; display:flex; flex-direction:column; gap:12px; }
+  .card-col2{ width:60%; }
+  .ph-img{
+    border-radius:28px;
+    background:linear-gradient(135deg, var(--g1), var(--g2));
+    display:flex; align-items:flex-end;
+    padding:14px;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:rgba(255,255,255,.75);
+    flex:1;
+  }
+  @media(min-width:640px){ .ph-img{ border-radius:36px; } }
+  @media(min-width:768px){ .ph-img{ border-radius:48px; } }
+  .card-col1 .ph-img:first-child{ flex:0 0 clamp(110px,16vw,200px); }
+  .card-col1 .ph-img:last-child{ flex:0 0 clamp(140px,22vw,300px); }
+
+  /* -------- contact / footer -------- */
+  .contact{
+    background:var(--bg);
+    padding:100px 20px 60px;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+  }
+  .contact-heading{
+    font-weight:900; text-transform:uppercase; line-height:.9;
+    font-size:clamp(2.5rem, 10vw, 120px);
+  }
+  .contact-sub{ opacity:.7; max-width:420px; line-height:1.6; font-weight:300; }
+  .contact-links{ display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-top:8px; }
+  .contact-links a{
+    border:1px solid rgba(215,226,234,.3);
+    border-radius:999px;
+    padding:10px 22px;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    transition:border-color .2s ease, opacity .2s ease;
+  }
+  .contact-links a:hover{ border-color:var(--text); }
+  .foot-note{ margin-top:40px; font-size:12px; opacity:.4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <nav class="navbar" data-fade style="--fd:0s; --fy:-20px;">
+      <a href="#about">About</a>
+      <a href="#services">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="hero-heading-wrap" data-fade style="--fd:.15s; --fy:40px;">
+      <h1 class="hero-heading">hi, i&apos;m 박규빈</h1>
+    </div>
+
+    <div class="hero-bottom">
+      <p class="hero-tagline" data-fade style="--fd:.35s; --fy:20px;">
+        a data-driven mind turning numbers into meaningful decisions
+      </p>
+      <div data-fade style="--fd:.5s; --fy:20px;">
+        <a class="btn-contact" href="#contact">Contact Me</a>
+      </div>
+    </div>
+
+    <div class="hero-portrait" id="magnet" data-fade style="--fd:.6s; --fy:30px;">
+      <!-- 데이터 분석 테마의 시그니처 그래픽: 상승 추세를 보여주는 바 차트 + 노트북 프레임 (사진으로 교체하고 싶다면 이 svg 블록을 <img src="사진경로"> 로 바꾸면 됩니다) -->
+      <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#BBCCD7" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#BBCCD7" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#646973"/>
+            <stop offset="100%" stop-color="#BBCCD7"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="185" fill="url(#glow)"/>
+
+        <!-- laptop frame -->
+        <rect x="70" y="90" width="260" height="180" rx="14" fill="none" stroke="#8B98A3" stroke-width="2.5" opacity="0.55"/>
+        <path d="M50 292 L350 292 L332 274 L68 274 Z" fill="#141414" stroke="#8B98A3" stroke-width="2" opacity="0.7"/>
+
+        <!-- axis -->
+        <line x1="100" y1="245" x2="300" y2="245" stroke="#646973" stroke-width="2" opacity="0.5"/>
+
+        <!-- rising bars -->
+        <g>
+          <rect x="112" y="215" width="26" height="30" rx="4" fill="url(#barGrad)" opacity="0.85"/>
+          <rect x="154" y="195" width="26" height="50" rx="4" fill="url(#barGrad)" opacity="0.9"/>
+          <rect x="196" y="165" width="26" height="80" rx="4" fill="url(#barGrad)" opacity="0.95"/>
+          <rect x="238" y="180" width="26" height="65" rx="4" fill="url(#barGrad)" opacity="0.9"/>
+          <rect x="280" y="130" width="26" height="115" rx="4" fill="url(#barGrad)"/>
+        </g>
+
+        <!-- trend line + dots -->
+        <polyline points="125,210 167,188 209,150 251,168 293,118" fill="none" stroke="#D7E2EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <g fill="#0C0C0C" stroke="#D7E2EA" stroke-width="2.5">
+          <circle cx="125" cy="210" r="5"/>
+          <circle cx="167" cy="188" r="5"/>
+          <circle cx="209" cy="150" r="5"/>
+          <circle cx="251" cy="168" r="5"/>
+          <circle cx="293" cy="118" r="5"/>
+        </g>
+
+        <!-- small floating up-arrow badge -->
+        <g transform="translate(293,90)">
+          <circle r="20" fill="#0C0C0C" stroke="#D7E2EA" stroke-width="2"/>
+          <path d="M-7 6 L0 -8 L7 6" fill="none" stroke="#D7E2EA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE (skills / tools) ============ -->
+  <section class="marquee-section">
+    <div class="marquee-row" id="row1"></div>
+    <div class="marquee-row" id="row2"></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="corner-icon ci-tl" data-fade style="--fd:.1s; --fx:-80px;">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#D7E2EA" stroke-width="2" opacity=".5"/><path d="M20 65 L38 45 L52 58 L80 30" stroke="#BBCCD7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="30" r="4" fill="#BBCCD7"/></svg>
+    </div>
+    <div class="corner-icon ci-bl" data-fade style="--fd:.25s; --fx:-80px;">
+      <svg viewBox="0 0 100 100"><rect x="15" y="55" width="14" height="30" fill="#D7E2EA" opacity=".8"/><rect x="35" y="35" width="14" height="50" fill="#BBCCD7" opacity=".8"/><rect x="55" y="20" width="14" height="65" fill="#D7E2EA" opacity=".8"/><rect x="75" y="45" width="14" height="40" fill="#646973" opacity=".8"/></svg>
+    </div>
+    <div class="corner-icon ci-tr" data-fade style="--fd:.15s; --fx:80px;">
+      <svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="8" fill="none" stroke="#D7E2EA" stroke-width="2" opacity=".6"/><text x="50" y="45" font-family="monospace" font-size="16" fill="#BBCCD7" text-anchor="middle">&lt;/&gt;</text><text x="50" y="68" font-family="monospace" font-size="14" fill="#D7E2EA" text-anchor="middle" opacity=".7">01</text></svg>
+    </div>
+    <div class="corner-icon ci-br" data-fade style="--fd:.3s; --fx:80px;">
+      <svg viewBox="0 0 100 100"><ellipse cx="50" cy="25" rx="30" ry="10" fill="none" stroke="#D7E2EA" stroke-width="2"/><path d="M20 25 v40 a30 10 0 0 0 60 0 v-40" fill="none" stroke="#D7E2EA" stroke-width="2"/><path d="M20 45 a30 10 0 0 0 60 0" fill="none" stroke="#BBCCD7" stroke-width="2" opacity=".7"/></svg>
+    </div>
+
+    <h2 class="hero-heading about-heading" data-fade>About me</h2>
+
+    <div class="about-textblock">
+      <p class="about-text" id="aboutText" data-fade style="--fd:.1s;">I'm an undergraduate student studying AI convergence, currently learning data analysis and machine learning. I enjoy working with data and figuring out what it's trying to say.</p>
+      <a class="btn-contact" href="#contact" data-fade style="--fd:.2s;">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES / SKILLS ============ -->
+  <section class="services" id="services">
+    <h2 class="services-heading">Skills</h2>
+    <div class="services-list">
+      <!-- ✏️ 실제 강점/기술 스택에 맞게 설명을 자유롭게 수정하세요 -->
+      <div class="service-item" data-fade style="--fd:0s;">
+        <div class="service-num">01</div>
+        <div><div class="service-name">Data Analysis</div><p class="service-desc">Exploring raw data to uncover patterns, trends, and insights that support informed decisions.</p></div>
+      </div>
+      <div class="service-item" data-fade style="--fd:.1s;">
+        <div class="service-num">02</div>
+        <div><div class="service-name">Machine Learning</div><p class="service-desc">Building and training models that learn from data to solve practical, real-world problems.</p></div>
+      </div>
+      <div class="service-item" data-fade style="--fd:.2s;">
+        <div class="service-num">03</div>
+        <div><div class="service-name">Deep Learning</div><p class="service-desc">Designing neural network architectures for complex pattern recognition tasks.</p></div>
+      </div>
+      <div class="service-item" data-fade style="--fd:.3s;">
+        <div class="service-num">04</div>
+        <div><div class="service-name">Data Visualization</div><p class="service-desc">Turning complex datasets into clear, compelling visual stories that anyone can read.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="projects" id="projects">
+    <h2 class="hero-heading projects-heading">Project</h2>
+    <div class="stack" id="stack">
+      <!-- ✏️ 프로젝트 이름 / 카테고리 / 설명 / 링크를 실제 내용으로 교체하세요. 이미지 박스는 실제 스크린샷으로 바꿔도 됩니다 -->
+      <div class="card-outer"><div class="card" style="--i:0">
+        <div class="card-top">
+          <div class="card-num">01</div>
+          <div class="card-meta"><div class="card-cat">School Project</div><div class="card-name">Project Name</div></div>
+          <a class="btn-ghost" href="#" target="_blank" rel="noopener">Live Project</a>
+        </div>
+        <div class="card-bottom">
+          <div class="card-col1">
+            <div class="ph-img" style="--g1:#3a3f47;--g2:#1a1c20">Image 1</div>
+            <div class="ph-img" style="--g1:#4a3f57;--g2:#1a1c20">Image 2</div>
+          </div>
+          <div class="card-col2"><div class="ph-img" style="--g1:#2d3a4a;--g2:#0f1114; height:100%">Image 3</div></div>
+        </div>
+      </div></div>
+
+      <div class="card-outer"><div class="card" style="--i:1">
+        <div class="card-top">
+          <div class="card-num">02</div>
+          <div class="card-meta"><div class="card-cat">Personal Project</div><div class="card-name">Project Name</div></div>
+          <a class="btn-ghost" href="#" target="_blank" rel="noopener">Live Project</a>
+        </div>
+        <div class="card-bottom">
+          <div class="card-col1">
+            <div class="ph-img" style="--g1:#3a4740;--g2:#1a1c20">Image 1</div>
+            <div class="ph-img" style="--g1:#40573f;--g2:#1a1c20">Image 2</div>
+          </div>
+          <div class="card-col2"><div class="ph-img" style="--g1:#2d4a3a;--g2:#0f1114; height:100%">Image 3</div></div>
+        </div>
+      </div></div>
+
+      <div class="card-outer"><div class="card" style="--i:2">
+        <div class="card-top">
+          <div class="card-num">03</div>
+          <div class="card-meta"><div class="card-cat">Competition</div><div class="card-name">Project Name</div></div>
+          <a class="btn-ghost" href="#" target="_blank" rel="noopener">Live Project</a>
+        </div>
+        <div class="card-bottom">
+          <div class="card-col1">
+            <div class="ph-img" style="--g1:#473a47;--g2:#1a1c20">Image 1</div>
+            <div class="ph-img" style="--g1:#573f4f;--g2:#1a1c20">Image 2</div>
+          </div>
+          <div class="card-col2"><div class="ph-img" style="--g1:#4a2d3f;--g2:#0f1114; height:100%">Image 3</div></div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <h2 class="hero-heading contact-heading">Let&apos;s talk</h2>
+    <p class="contact-sub">데이터로 의미 있는 것을 함께 만들고 싶다면 언제든 연락 주세요.</p>
+    <div class="contact-links">
+      <!-- ✏️ 실제 이메일/깃허브/링크드인 주소로 교체하세요 -->
+      <a href="mailto:your.email@example.com">Email</a>
+      <a href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <p class="foot-note">© 2026 Your Name. Built for AI Convergence Portfolio.</p>
+  </section>
+
+</div>
+
+<script>
+// ---------- fade-in on scroll ----------
+const fadeEls = document.querySelectorAll('[data-fade]');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold:0, rootMargin:'0px 0px -50px 0px' });
+fadeEls.forEach(el=>io.observe(el));
+
+// ---------- marquee content ----------
+const skills = [
+  ['Python','M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'],
+  ['Pandas',''],['NumPy',''],['Scikit-learn',''],['TensorFlow',''],
+  ['PyTorch',''],['SQL',''],['Tableau',''],['Power BI',''],['Jupyter',''],['Git','']
+];
+function tileHTML(name){
+  return `<div class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="#D7E2EA" stroke-width="1.6"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><line x1="6" y1="8.4" x2="12" y2="15.6"/><line x1="18" y1="8.4" x2="12" y2="15.6"/><line x1="8.4" y1="6" x2="15.6" y2="6"/></svg>${name}</div>`;
+}
+const row1 = document.getElementById('row1');
+const row2 = document.getElementById('row2');
+const set1 = skills.slice(0,6).map(s=>s[0]);
+const set2 = skills.slice(6).map(s=>s[0]);
+row1.innerHTML = (set1.concat(set1,set1)).map(tileHTML).join('');
+row2.innerHTML = (set2.concat(set2,set2)).map(tileHTML).join('');
+
+let marqueeSection = document.querySelector('.marquee-section');
+function onScrollMarquee(){
+  const rect = marqueeSection.getBoundingClientRect();
+  const sectionTop = rect.top + window.scrollY;
+  const offset = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
+  row1.style.transform = `translateX(${offset - 200}px)`;
+  row2.style.transform = `translateX(${-(offset - 200)}px)`;
+}
+window.addEventListener('scroll', onScrollMarquee, { passive:true });
+onScrollMarquee();
+
+// ---------- about: char-by-char reveal ----------
+const aboutText = document.getElementById('aboutText');
+const original = aboutText.textContent;
+aboutText.innerHTML = original.split('').map(ch=>`<span>${ch}</span>`).join('');
+const chars = aboutText.querySelectorAll('span');
+function onScrollAbout(){
+  const rect = aboutText.getBoundingClientRect();
+  const start = window.innerHeight*0.8;
+  const end = window.innerHeight*0.2;
+  const total = chars.length;
+  chars.forEach((c,i)=>{
+    const charPos = rect.top + (i/total)*rect.height;
+    let progress = (start - charPos) / (start - end);
+    progress = Math.min(1, Math.max(0, progress));
+    c.style.opacity = 0.2 + progress*0.8;
+  });
+}
+window.addEventListener('scroll', onScrollAbout, { passive:true });
+onScrollAbout();
+
+// ---------- magnet effect on hero portrait ----------
+const magnet = document.getElementById('magnet');
+const strength = 4, padding = 120;
+window.addEventListener('mousemove', (e)=>{
+  const r = magnet.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  const dx = e.clientX - cx, dy = e.clientY - cy;
+  const dist = Math.hypot(dx,dy);
+  if(dist < Math.max(r.width,r.height)/2 + padding){
+    magnet.style.transition = 'transform .3s ease-out';
+    magnet.style.transform = `translate3d(${dx/strength}px, ${dy/strength}px, 0)`;
+  } else {
+    magnet.style.transition = 'transform .6s ease-in-out';
+    magnet.style.transform = 'translate3d(0,0,0)';
+  }
+}, { passive:true });
+
+// ---------- sticky stacking project cards ----------
+const cards = document.querySelectorAll('.stack .card');
+const total = cards.length;
+function onScrollCards(){
+  cards.forEach((card, i)=>{
+    const outer = card.parentElement;
+    const rect = outer.getBoundingClientRect();
+    const targetScale = 1 - (total - 1 - i) * 0.03;
+    const progress = Math.min(1, Math.max(0, (0 - rect.top) / (rect.height || 1)));
+    const scale = 1 - progress*(1-targetScale);
+    card.style.transform = `scale(${Math.max(targetScale, scale)})`;
+    outer.style.top = `${96 + i*28}px`;
+  });
+}
+window.addEventListener('scroll', onScrollCards, { passive:true });
+onScrollCards();
+</script>
+</body>
+</html>
